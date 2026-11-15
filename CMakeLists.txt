@@ -27,6 +27,7 @@ set(APP_SRCS
     src/main.cpp
     src/Game/game.cpp
     src/Game/world.cpp
+    src/Game/voxel.cpp
     src/Engine/asset_manager.cpp
     src/Third_Party/glad.c
     src/Engine/Time/timer.cpp 
@@ -36,6 +37,7 @@ set(APP_SRCS
     src/Engine/transform.cpp
     src/Engine/Graphics/camera.cpp
     src/Engine/Graphics/renderer.cpp
+    src/Engine/Graphics/mesh.cpp
     src/Engine/Graphics/line_renderer.cpp 
     src/Engine/Graphics/sprite.cpp
     src/Engine/engine.cpp 

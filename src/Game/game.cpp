@@ -38,6 +38,9 @@ void Game::Init()
 
     moveTimer = engine.time->AddTimer("Test", 60, [this]() { EndMoveTransition(); }, false, false);
 
+    voxelMesh.Init();
+    BuildVoxelMesh(voxelMesh, voxel);
+
     Run();
 }
 
@@ -370,6 +373,7 @@ void Game::Render()
     }
 
     engine.renderer->DrawShip();
+    engine.renderer->DrawMesh(voxelMesh, glm::vec3(0, 0, 0));
 
     DrawDebugMenu();
 

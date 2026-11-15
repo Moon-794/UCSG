@@ -48,6 +48,7 @@ public:
     void DrawAsteroid(const Asteroid& asteroid);
     void DrawDebugCube(glm::vec3 position, glm::vec3 scale, glm::vec3 color);
     void DrawShip();
+    void DrawMesh(const Mesh& mesh, const glm::vec3& position);
 
     //~ line_renderer.cpp
     void DrawLine(glm::vec3 a, glm::vec3 b, glm::vec3 lineColor);

@@ -5,6 +5,7 @@
 #include "Game/game.hpp"
 #include "Game/world.hpp"
 #include "Game/asteroid.hpp"
+#include "Game/voxel.hpp"
 
 #include "unistd.h"
 #include <iostream>
@@ -51,24 +52,32 @@ private:
 
     int counter = 0;
 
-    //Player related stuff
+    //Player stuff
     float playerWidth = 0.80f;
     float playerHeight = 1.5f;
     Transform playerTransform;
     glm::vec3 playerVelocity;
     PlayerStats stats;
-    
+
+    //Ship stuff
     bool shipMove = true;
     bool transitioning = false;
     MoveState moveState;
     glm::vec3 initialPos = glm::vec3(0);
 
+    //World stuff
     std::vector<Asteroid> asteroids;
     World world;
 
+    //Voxel Stuff
+    Voxel voxel;
+    Mesh voxelMesh;
+
+    //Debugger stuff
     Debugger debugger;
     DebuggerInfo debugInfo;
 
+    //Timers
     std::shared_ptr<Timer> moveTimer;
 };
 

@@ -1,5 +1,4 @@
 #include "Engine/Graphics/renderer.hpp"
-#include "Engine/engine.hpp"
 
 #include <algorithm>
 #include <iomanip>
@@ -314,4 +313,33 @@ void Renderer::DrawShip()
     glDrawElements(GL_TRIANGLES, 32 * 32 * 6 * 2 * 4, GL_UNSIGNED_INT, 0);
 
     glDisable(GL_POLYGON_OFFSET_FILL);
+}
+
+void Renderer::DrawMesh(const Mesh& mesh, const glm::vec3& position)
+{
+    glEnable(GL_CULL_FACE);
+    glCullFace(GL_BACK);
+    //Base uniforms, different shaders will likely have different uniforms
+    glm::mat4 model = glm::mat4(1.0f);
+    glm::mat4 view = glm::mat4(1.0f);
+
+    Transform cameraTransform = camera.transform;
+    glm::vec3 cameraPos = cameraTransform.GetPosition();
+    glm::vec3 cameraForward = cameraTransform.Forward();
+    view = glm::lookAtLH(cameraPos, cameraPos + cameraForward, cameraTransform.Up());
+
+    model = glm::translate(model, position);
+    model = glm::scale(model, glm::vec3(1, 1, 1));
+
+    assetManager->GetShader("base")->setMat4("projection", camera.GetProjection());
+    assetManager->GetShader("base")->setMat4("model", model);
+    assetManager->GetShader("base")->setMat4("view", view);
+
+    glBindVertexArray(mesh.VAO);
+    glActiveTexture(GL_TEXTURE0);
+    //glBindTexture(GL_TEXTURE_2D, 0);
+    glPolygonMode(GL_FRONT, GL_FILL);
+    glDrawElements(GL_TRIANGLES, mesh.vertices.size(), GL_UNSIGNED_INT, 0);
+
+    glDisable(GL_CULL_FACE);
 }

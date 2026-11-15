@@ -4,6 +4,7 @@
 #include "Engine/input.h"
 #include "Engine/Physics/physics.hpp"
 #include "Engine/Graphics/renderer.hpp"
+#include "Engine/Graphics/mesh.hpp"
 #include "Engine/Debugger/debugger.hpp"
 #include "Engine/Time/time_manager.hpp"
 
