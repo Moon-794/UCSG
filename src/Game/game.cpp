@@ -373,7 +373,7 @@ void Game::Render()
     }
 
     engine.renderer->DrawShip();
-    engine.renderer->DrawMesh(voxelMesh, glm::vec3(0, 0, 0));
+    engine.renderer->DrawMesh(voxelMesh, glm::vec3(2, 0, 5));
 
     DrawDebugMenu();
 

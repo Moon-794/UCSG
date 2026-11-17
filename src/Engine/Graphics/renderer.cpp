@@ -319,6 +319,8 @@ void Renderer::DrawMesh(const Mesh& mesh, const glm::vec3& position)
 {
     glEnable(GL_CULL_FACE);
     glCullFace(GL_BACK);
+    glUseProgram(assetManager->GetShader("voxel")->ID);
+
     //Base uniforms, different shaders will likely have different uniforms
     glm::mat4 model = glm::mat4(1.0f);
     glm::mat4 view = glm::mat4(1.0f);
@@ -331,9 +333,9 @@ void Renderer::DrawMesh(const Mesh& mesh, const glm::vec3& position)
     model = glm::translate(model, position);
     model = glm::scale(model, glm::vec3(1, 1, 1));
 
-    assetManager->GetShader("base")->setMat4("projection", camera.GetProjection());
-    assetManager->GetShader("base")->setMat4("model", model);
-    assetManager->GetShader("base")->setMat4("view", view);
+    assetManager->GetShader("voxel")->setMat4("projection", camera.GetProjection());
+    assetManager->GetShader("voxel")->setMat4("model", model);
+    assetManager->GetShader("voxel")->setMat4("view", view);
 
     glBindVertexArray(mesh.VAO);
     glActiveTexture(GL_TEXTURE0);

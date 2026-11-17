@@ -46,15 +46,18 @@ Mesh BuildVoxelMesh(Mesh& mesh, const Voxel& voxel)
         {
             for (int z = 0; z < size; z++)
             {
+                float a = static_cast <float> (rand()) / (static_cast <float> (RAND_MAX));
+                float b = static_cast <float> (rand()) / (static_cast <float> (RAND_MAX));
+
                 //Top Faces
                 if(y + 1 == 16 || voxel.data[x][y + 1][z] == 0)
                 {
                     unsigned int k = mesh.vertices.size() / 5;
 
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 1.0f) * vSize, (z + 0.0f) * vSize, 0.0f, 0.0f});
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 1.0f) * vSize, (z + 1.0f) * vSize, 0.0f, 0.0f});
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 1.0f) * vSize, (z + 1.0f) * vSize, 0.0f, 0.0f});
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 1.0f) * vSize, (z + 0.0f) * vSize, 0.0f, 0.0f});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 1.0f) * vSize, (z + 0.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 1.0f) * vSize, (z + 1.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 1.0f) * vSize, (z + 1.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 1.0f) * vSize, (z + 0.0f) * vSize, a, b});
                     
                     mesh.indices.insert(mesh.indices.end(), {k, k + 1, k + 2, k + 1, k, k + 3});
                 }
@@ -64,10 +67,10 @@ Mesh BuildVoxelMesh(Mesh& mesh, const Voxel& voxel)
                 {
                     unsigned int k = mesh.vertices.size() / 5;
 
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 0.0f) * vSize, (z + 0.0f) * vSize, 0.0f, 0.0f});
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 0.0f) * vSize, (z + 1.0f) * vSize, 0.0f, 0.0f});
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 0.0f) * vSize, (z + 1.0f) * vSize, 0.0f, 0.0f});
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 0.0f) * vSize, (z + 0.0f) * vSize, 0.0f, 0.0f});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 0.0f) * vSize, (z + 0.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 0.0f) * vSize, (z + 1.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 0.0f) * vSize, (z + 1.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 0.0f) * vSize, (z + 0.0f) * vSize, a, b});
                     
                     mesh.indices.insert(mesh.indices.end(), {k + 2, k + 1, k, k + 3, k, k + 1});
                 }
@@ -76,10 +79,10 @@ Mesh BuildVoxelMesh(Mesh& mesh, const Voxel& voxel)
                 {
                     unsigned int k = mesh.vertices.size() / 5;
 
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 0.0f) * vSize, (z + 0.0f) * vSize, 0.0f, 0.0f});
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 0.0f) * vSize, (z + 1.0f) * vSize, 0.0f, 0.0f});
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 1.0f) * vSize, (z + 0.0f) * vSize, 0.0f, 0.0f});
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 1.0f) * vSize, (z + 1.0f) * vSize, 0.0f, 0.0f});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 0.0f) * vSize, (z + 0.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 0.0f) * vSize, (z + 1.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 1.0f) * vSize, (z + 0.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 1.0f) * vSize, (z + 1.0f) * vSize, a, b});
 
                     mesh.indices.insert(mesh.indices.end(), {k + 2, k + 3, k, k + 3, k + 1, k});
                 }
@@ -88,12 +91,37 @@ Mesh BuildVoxelMesh(Mesh& mesh, const Voxel& voxel)
                 {
                     unsigned int k = mesh.vertices.size() / 5;
 
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 0.0f) * vSize, (z + 0.0f) * vSize, 0.0f, 0.0f});
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 0.0f) * vSize, (z + 1.0f) * vSize, 0.0f, 0.0f});
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 1.0f) * vSize, (z + 0.0f) * vSize, 0.0f, 0.0f});
-                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 1.0f) * vSize, (z + 1.0f) * vSize, 0.0f, 0.0f});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 0.0f) * vSize, (z + 0.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 0.0f) * vSize, (z + 1.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 1.0f) * vSize, (z + 0.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 1.0f) * vSize, (z + 1.0f) * vSize, a, b});
 
                     mesh.indices.insert(mesh.indices.end(), {k, k + 3, k + 2, k, k + 1, k + 3});
+                }
+
+                //Near/far faces
+                if(z == 0 || voxel.data[x][y][z - 1] == 0)
+                {
+                    unsigned int k = mesh.vertices.size() / 5;
+
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 0.0f) * vSize, (z + 0.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 0.0f) * vSize, (z + 0.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 1.0f) * vSize, (z + 0.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 1.0f) * vSize, (z + 0.0f) * vSize, a, b});
+
+                    mesh.indices.insert(mesh.indices.end(), {k, k + 3, k + 2, k, k + 1, k + 3});
+                }
+
+                if(z == 15  || voxel.data[x][y][z + 1] == 0)
+                {
+                    unsigned int k = mesh.vertices.size() / 5;
+
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 0.0f) * vSize, (z + 1.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 0.0f) * vSize, (z + 1.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 0.0f) * vSize, (y + 1.0f) * vSize, (z + 1.0f) * vSize, a, b});
+                    mesh.vertices.insert(mesh.vertices.end(), {(x + 1.0f) * vSize, (y + 1.0f) * vSize, (z + 1.0f) * vSize, a, b});
+
+                    mesh.indices.insert(mesh.indices.end(), {k + 2, k + 3, k, k + 3, k + 1, k});
                 }
             }
         }
