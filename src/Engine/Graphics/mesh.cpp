@@ -50,7 +50,7 @@ Mesh BuildVoxelMesh(Mesh& mesh, const Voxel& voxel)
                 float b = static_cast <float> (rand()) / (static_cast <float> (RAND_MAX));
 
                 //Top Faces
-                if(y + 1 == 16 || voxel.data[x][y + 1][z] == 0)
+                if(voxel.data[x][y][z] == 1 && (y + 1 == 16 || voxel.data[x][y + 1][z] == 0))
                 {
                     unsigned int k = mesh.vertices.size() / 5;
 
@@ -63,7 +63,7 @@ Mesh BuildVoxelMesh(Mesh& mesh, const Voxel& voxel)
                 }
                 
                 //Bottom Faces
-                if(y == 0 || voxel.data[x][y - 1][z] == 0)
+                if(voxel.data[x][y][z] == 1 && (y == 0 || voxel.data[x][y - 1][z] == 0))
                 {
                     unsigned int k = mesh.vertices.size() / 5;
 
@@ -75,7 +75,7 @@ Mesh BuildVoxelMesh(Mesh& mesh, const Voxel& voxel)
                     mesh.indices.insert(mesh.indices.end(), {k + 2, k + 1, k, k + 3, k, k + 1});
                 }
 
-                if(x == 0 || voxel.data[x - 1][y][z] == 0)
+                if(voxel.data[x][y][z] == 1 && (x == 0 || voxel.data[x - 1][y][z] == 0))
                 {
                     unsigned int k = mesh.vertices.size() / 5;
 
@@ -87,7 +87,7 @@ Mesh BuildVoxelMesh(Mesh& mesh, const Voxel& voxel)
                     mesh.indices.insert(mesh.indices.end(), {k + 2, k + 3, k, k + 3, k + 1, k});
                 }
 
-                if(x == 15 || voxel.data[x + 1][y][z] == 0)
+                if(voxel.data[x][y][z] == 1 && (x == 15 || voxel.data[x + 1][y][z] == 0))
                 {
                     unsigned int k = mesh.vertices.size() / 5;
 
@@ -100,7 +100,7 @@ Mesh BuildVoxelMesh(Mesh& mesh, const Voxel& voxel)
                 }
 
                 //Near/far faces
-                if(z == 0 || voxel.data[x][y][z - 1] == 0)
+                if(voxel.data[x][y][z] == 1 && (z == 0 || voxel.data[x][y][z - 1] == 0))
                 {
                     unsigned int k = mesh.vertices.size() / 5;
 
@@ -112,7 +112,7 @@ Mesh BuildVoxelMesh(Mesh& mesh, const Voxel& voxel)
                     mesh.indices.insert(mesh.indices.end(), {k, k + 3, k + 2, k, k + 1, k + 3});
                 }
 
-                if(z == 15  || voxel.data[x][y][z + 1] == 0)
+                if(voxel.data[x][y][z] == 1 && (z == 15  || voxel.data[x][y][z + 1] == 0))
                 {
                     unsigned int k = mesh.vertices.size() / 5;
 

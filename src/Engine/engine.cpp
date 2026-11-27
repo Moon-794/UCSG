@@ -19,6 +19,7 @@ void Engine::Init()
 
 void Engine::Tick()
 {
+    inputMap->SetKeyDown();
     glfwPollEvents();
     time->ProcessTimers();
 }

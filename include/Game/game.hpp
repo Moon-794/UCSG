@@ -73,6 +73,8 @@ private:
     Voxel voxel;
     Mesh voxelMesh;
 
+    void ChipVoxel();
+
     //Debugger stuff
     Debugger debugger;
     DebuggerInfo debugInfo;

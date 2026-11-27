@@ -105,6 +105,11 @@ void Game::Tick()
         playerVelocity = glm::normalize(playerVelocity) * movespeed;
     }
 
+    if(engine.inputMap->GetKeyDown(GLFW_KEY_E))
+    {
+        ChipVoxel();
+    }
+
     HandleWallCollisions();
     
     //Update player based on velocity
@@ -397,4 +402,33 @@ void Game::QuitGame()
 {
     glfwTerminate();
     exit(0);
+}
+
+void Game::ChipVoxel()
+{
+    glm::vec3 position = glm::vec3(2, 0, 5);
+    AABB aabb;
+    aabb.min = position;
+    aabb.max = position + glm::vec3(1);
+
+    glm::vec3 hitPos;
+    glm::vec3 hitnormal;
+    float time;
+
+    if(Physics::Raycast(engine.renderer->camera.transform.GetPosition(), engine.renderer->camera.transform.Forward(), 3.0f, aabb.min, aabb.max, hitPos, hitnormal, time))
+    {
+        float hitX = hitPos.x - position.x - (hitnormal.x * 0.03125f);
+        float hitY = hitPos.y - position.y - (hitnormal.y * 0.03125f);
+        float hitZ = hitPos.z - position.z - (hitnormal.z * 0.03125f);
+
+        int x = glm::floor(hitX * 16);
+        int y = glm::floor(hitY * 16);
+        int z = glm::floor(hitZ * 16);
+
+        if(voxel.data[x][y][z] == 1)
+        {
+            voxel.data[x][y][z] = 0;
+            BuildVoxelMesh(voxelMesh, voxel);
+        }
+    }
 }
