@@ -38,6 +38,19 @@ void Game::Init()
 
     moveTimer = engine.time->AddTimer("Test", 60, [this]() { EndMoveTransition(); }, false, false);
 
+    for (size_t X = 0; X < 16; X++)
+    {
+        for (size_t Y = 0; Y < 16; Y++)
+        {
+            for (size_t Z = 0; Z < 16; Z++)
+            {
+                if(Z < 8)
+                    voxel.data[X][Y][Z] = 0;
+            }
+        }
+    }
+    
+
     voxelMesh.Init();
     BuildVoxelMesh(voxelMesh, voxel);
 
@@ -107,7 +120,11 @@ void Game::Tick()
 
     if(engine.inputMap->GetKeyDown(GLFW_KEY_E))
     {
-        ChipVoxel();
+        ChipVoxel(true);
+    }
+    else
+    {
+        ChipVoxel(false);
     }
 
     HandleWallCollisions();
@@ -131,7 +148,6 @@ void Game::Tick()
         if(engine.inputMap->GetKey(GLFW_KEY_SPACE))
             InitMoveTransition();
     }
-        
 }
 
 void Game::InitMoveTransition()
@@ -404,9 +420,10 @@ void Game::QuitGame()
     exit(0);
 }
 
-void Game::ChipVoxel()
+void Game::ChipVoxel(bool chip)
 {
     glm::vec3 position = glm::vec3(2, 0, 5);
+    glm::vec3 rayDir = engine.renderer->camera.transform.Forward();
     AABB aabb;
     aabb.min = position;
     aabb.max = position + glm::vec3(1);
@@ -414,21 +431,78 @@ void Game::ChipVoxel()
     glm::vec3 hitPos;
     glm::vec3 hitnormal;
     float time;
+    float voxelWidth = 1.0f/16.0f;
+    int voxels_per_unit = 16;
 
-    if(Physics::Raycast(engine.renderer->camera.transform.GetPosition(), engine.renderer->camera.transform.Forward(), 3.0f, aabb.min, aabb.max, hitPos, hitnormal, time))
+    if(Physics::Raycast(engine.renderer->camera.transform.GetPosition(), rayDir, 3.0f, aabb.min, aabb.max, hitPos, hitnormal, time))
     {
-        float hitX = hitPos.x - position.x - (hitnormal.x * 0.03125f);
-        float hitY = hitPos.y - position.y - (hitnormal.y * 0.03125f);
-        float hitZ = hitPos.z - position.z - (hitnormal.z * 0.03125f);
+        //Local hit gives each voxels coords from 0 to 1
+        glm::vec3 origin = hitPos - position;
+        //0 - 1 in steps of 1/16 for each axis
+        glm::vec3 roundedLocal = glm::floor((origin - hitnormal * 0.001f) * 16.0f) / 16.0f;
+        //Sign of each step
+        glm::vec3 step = sign_of_dir(rayDir);
+        //amount of t needed to cross each boundary
+        glm::vec3 delta = glm::abs(1.0f / rayDir);
+        //coords for each voxel
+        glm::ivec3 index = glm::floor(roundedLocal * 16.0f);
 
-        int x = glm::floor(hitX * 16);
-        int y = glm::floor(hitY * 16);
-        int z = glm::floor(hitZ * 16);
+        glm::vec3 tMax = (roundedLocal - origin + glm::max(step, glm::vec3(0))) / rayDir;
 
-        if(voxel.data[x][y][z] == 1)
+        for (size_t i = 0; i < 64; i++)
         {
-            voxel.data[x][y][z] = 0;
-            BuildVoxelMesh(voxelMesh, voxel);
+            int& v = voxel.data[index.x][index.y][index.z];
+            if(v == 1)
+            {
+                if(chip)
+                {
+                    v = 0;
+                    BuildVoxelMesh(voxelMesh, voxel);
+                }
+         
+                AABB aabb;
+                aabb.min = position + roundedLocal;
+                aabb.max = aabb.min + voxelWidth;
+                engine.renderer->DrawAABB(aabb, glm::vec3(0.0f));
+
+                break;
+            }
+
+            //Traverse
+            if(tMax.x < tMax.y)
+            {
+                if(tMax.x < tMax.z)
+                {
+                    index.x += step.x;
+                    roundedLocal.x += voxelWidth * step.x;
+                    if(index.x < 0 || index.x == 16) break;
+                    tMax.x += delta.x;
+                }
+                else
+                {
+                    index.z += step.z;
+                    roundedLocal.z += voxelWidth * step.z;
+                    if(index.z < 0 || index.z == 16) break;
+                    tMax.z += delta.z;
+                }
+            }
+            else
+            {
+                if(tMax.y < tMax.z)
+                {
+                    index.y += step.y;
+                    roundedLocal.y += voxelWidth * step.y;
+                    if(index.y < 0 || index.y == 16) break;
+                    tMax.y += delta.y;
+                }
+                else
+                {
+                    index.z += step.z;
+                    roundedLocal.z += voxelWidth * step.z;
+                    if(index.z < 0 || index.z == 16) break;
+                    tMax.z += delta.z;
+                }
+            }
         }
     }
 }

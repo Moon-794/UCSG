@@ -12,6 +12,7 @@
 #include <array>
 #include <thread>
 #include <chrono>
+#include <algorithm>
 
 struct PlayerStats
 {
@@ -73,7 +74,7 @@ private:
     Voxel voxel;
     Mesh voxelMesh;
 
-    void ChipVoxel();
+    void ChipVoxel(bool chip);
 
     //Debugger stuff
     Debugger debugger;
