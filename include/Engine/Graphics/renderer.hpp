@@ -14,11 +14,17 @@
 #include "Engine/Graphics/shader.hpp"
 #include "Engine/Graphics/camera.hpp"
 #include "Engine/Graphics/asset_manager.hpp"
-
+#include "Engine/Graphics/window.hpp"
 #include "Engine/Physics/AABB.hpp"
 
 #include "Game/asteroid.hpp"
 #include "Game/world.hpp"
+
+enum VSYNC_MODE
+{
+    OFF,
+    ON
+};
 
 struct Vertex
 {
@@ -29,20 +35,16 @@ struct Vertex
 class Renderer
 {
 public:
-    Renderer(std::string windowName, int windowWidth, int windowHeight);
-
-    // Can eventually go in a Window Class or something
-    GLFWwindow* window = nullptr;
-    int windowWidth;
-    int windowHeight;
-    bool windowCloseRequest = false;
-    //-------------------
-
-    std::unique_ptr<AssetManager> assetManager;
+    Renderer(std::shared_ptr<Window> _window);
 
     Camera camera;
+    std::shared_ptr<Window> window;
+    std::unique_ptr<AssetManager> assetManager;
+
     void SwapBuffers();
     void Clear();
+    void SetVSync(VSYNC_MODE mode);
+    void SetViewport(glm::ivec2 dimensions);
     void SetClearColor(float r, float g, float b, float a);
 
     void DrawAsteroid(const Asteroid& asteroid);
@@ -65,10 +67,12 @@ public:
     unsigned int linesVBO = 0;
 
     Mesh shipMesh;
-    
-    float lastMouseX = 1280.0f;
-    float lastMouseY = 720.0f;
+
+    float lastMouseX = 0;
+    float lastMouseY = 0;
+
 private:
+    void LoadGlad();
     std::vector<Vertex> lineVertices;
 };
 

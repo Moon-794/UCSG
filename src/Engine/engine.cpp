@@ -7,18 +7,20 @@ Engine::Engine()
 
 void Engine::Init()
 {
-    renderer = std::make_unique<Renderer>("Space Game", 2560, 1440);    
+    window = std::make_shared<Window>("Space Game", 2560, 1440);
+    renderer = std::make_unique<Renderer>(window);    
     inputMap = std::make_shared<InputMap>();
     time = std::make_unique<TimeManager>();
 
-    glfwSetWindowUserPointer(renderer->window, reinterpret_cast<void*>(this));
-    glfwSetFramebufferSizeCallback(renderer->window, framebuffer_size_callback);
-    glfwSetKeyCallback(renderer->window, key_callback);
-    glfwSetCursorPosCallback(renderer->window, cursor_position_callback);
+    glfwSetWindowUserPointer(window->GetGLFWwindow(), reinterpret_cast<void*>(this));
+    glfwSetFramebufferSizeCallback(window->GetGLFWwindow(), framebuffer_size_callback);
+    glfwSetKeyCallback(window->GetGLFWwindow(), key_callback);
+    glfwSetCursorPosCallback(window->GetGLFWwindow(), cursor_position_callback);
 }
 
 void Engine::Tick()
 {
+    window->Update();
     inputMap->SetKeyDown();
     glfwPollEvents();
     time->ProcessTimers();

@@ -35,6 +35,7 @@ set(APP_SRCS
     src/Engine/Physics/physics.cpp 
     src/Engine/input.cpp 
     src/Engine/transform.cpp
+    src/Engine/Graphics/window.cpp
     src/Engine/Graphics/camera.cpp
     src/Engine/Graphics/renderer.cpp
     src/Engine/Graphics/mesh.cpp

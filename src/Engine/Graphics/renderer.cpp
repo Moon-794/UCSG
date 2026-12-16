@@ -33,62 +33,30 @@ unsigned int CreateCubeVAO()
     return VAO;
 }
 
-Renderer::Renderer(std::string windowName, int windowWidth, int windowHeight)
+Renderer::Renderer(std::shared_ptr<Window> _window)
 {
-    //Initialise GLFW
-    glfwInit();
+    //Create window and associate it with the render context
+    window = _window;
+    glfwMakeContextCurrent(window->GetGLFWwindow());
+    LoadGlad();
 
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
-    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+    SetViewport(window->GetWindowSize());
 
-    int count;
-    GLFWmonitor **monitors = glfwGetMonitors(&count);
-
-    //Create Window
-    window = glfwCreateWindow(windowWidth, windowHeight, "Space Game", nullptr, nullptr);
-    if(window == nullptr)
-    {
-        std::cout << "Error: Failed to Create GLFW window.\n";
-        return;
-    }
-
-    glfwMakeContextCurrent(window);
-    glfwSwapInterval(1);
-
-    this->windowWidth = windowWidth;
-    this->windowHeight = windowHeight;
-
-    //Load GLAD (needs a context)
-    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
-    {
-        std::cout << "Failed to initialize GLAD" << std::endl;
-    }
-
-    glViewport(0, 0, windowWidth, windowHeight);
     glEnable(GL_BLEND);
     glEnable(GL_DEPTH_TEST);
-
-    //Enable Transparency controlled by alpha channel
     glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
-    //glEnable(GL_CULL_FACE);      
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);   
     glFrontFace(GL_CCW); 
+
+    glLineWidth(3.0f);
+    SetClearColor(0.1f, 0.1f, 0.1f, 0.1f);
 
     cubeVAO = CreateCubeVAO();
     CreateLineBuffers();
 
-    glLineWidth(3.0f);
-
-    SetClearColor(0.1f, 0.1f, 0.1f, 0.1f);
-
     //Init camera stuff
     camera.SetFOV(80.0f);
-    camera.SetAspectRatio((float)windowWidth/(float)windowHeight);
-
-    //glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-    glEnable(GL_MULTISAMPLE);
+    camera.SetAspectRatio((float)window->GetWidth()/(float)window->GetHeight());
 
     //Init AssetManager
     assetManager = std::make_unique<AssetManager>();
@@ -96,18 +64,39 @@ Renderer::Renderer(std::string windowName, int windowWidth, int windowHeight)
     shipMesh.Init();
 }
 
+void Renderer::SetViewport(glm::ivec2 dimensions)
+{
+    glViewport(0, 0, dimensions.x, dimensions.y);
+}
+
+//Load glad after initialising the window associated with the renderer
+void Renderer::LoadGlad()
+{
+    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
+    {
+        std::cout << "Failed to initialize GLAD" << std::endl;
+    }
+}
+
+void Renderer::SetVSync(VSYNC_MODE mode)
+{
+    glfwSwapInterval(mode);
+}
+
+//Swap render buffers and output result to the screen, block cpu until all rendering commands are finished
 void Renderer::SwapBuffers()
 {
-    glfwSwapBuffers(window);
-    windowCloseRequest = glfwWindowShouldClose(window);
+    glfwSwapBuffers(window->GetGLFWwindow());
     glFinish();
 }
 
+//Set the clear colour, no effect if a skybox is present
 void Renderer::SetClearColor(float r, float g, float b, float a)
 {
     glClearColor(r, g, b,a);
 }
 
+//Clear color and depth channels
 void Renderer::Clear()
 {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);

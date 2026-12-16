@@ -34,7 +34,7 @@ void Game::Init()
     engine.renderer->camera.transform.SetPosition(3, 2, 3);
     playerTransform.SetPosition(3, 0, 3);
 
-    debugger.InitImGUI(engine.renderer->window);
+    debugger.InitImGUI(engine.window->GetGLFWwindow());
 
     moveTimer = engine.time->AddTimer("Test", 60, [this]() { EndMoveTransition(); }, false, false);
 
@@ -59,7 +59,7 @@ void Game::Init()
 
 void Game::Run()
 {
-    while(engine.renderer->windowCloseRequest == false)
+    while(engine.window->shouldWindowClose == false)
     {
         auto frameStart = std::chrono::high_resolution_clock::now();
 
@@ -448,7 +448,6 @@ void Game::ChipVoxel(bool chip)
         glm::ivec3 index = glm::floor(roundedLocal * 16.0f);
 
         glm::vec3 tMax = (roundedLocal - origin + glm::max(step, glm::vec3(0))) / rayDir;
-
         for (size_t i = 0; i < 64; i++)
         {
             int& v = voxel.data[index.x][index.y][index.z];
