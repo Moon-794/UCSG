@@ -398,6 +398,8 @@ void Game::Render()
 
     DrawDebugMenu();
 
+    engine.renderer->DrawImage();
+
     engine.renderer->FlushLines();
 
     engine.renderer->SwapBuffers();

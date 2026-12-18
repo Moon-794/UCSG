@@ -17,6 +17,8 @@
 #include "Engine/Graphics/window.hpp"
 #include "Engine/Physics/AABB.hpp"
 
+#include "Engine/UI/UI_element.hpp"
+
 #include "Game/asteroid.hpp"
 #include "Game/world.hpp"
 
@@ -51,6 +53,7 @@ public:
     void DrawDebugCube(glm::vec3 position, glm::vec3 scale, glm::vec3 color);
     void DrawShip();
     void DrawMesh(const Mesh& mesh, const glm::vec3& position);
+    void DrawImage();
 
     //~ line_renderer.cpp
     void DrawLine(glm::vec3 a, glm::vec3 b, glm::vec3 lineColor);
@@ -68,8 +71,8 @@ public:
 
     Mesh shipMesh;
 
-    float lastMouseX = 0;
-    float lastMouseY = 0;
+    float lastMouseX = 1080;
+    float lastMouseY = 720;
 
 private:
     void LoadGlad();

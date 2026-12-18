@@ -5,7 +5,7 @@
 #include <iostream>
 #include <string_view>
 
-void framebuffer_size_callback(GLFWwindow* window, int width, int height)
+void framebuffer_size_callback(GLFWwindow* window, int width, int height) // This can be moved into the window class
 {
     glViewport(0, 0, width, height);
 }
@@ -23,6 +23,29 @@ unsigned int CreateCubeVAO()
     glGenBuffers(1, &EBO);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(MeshConstants::cubeIndices), MeshConstants::cubeIndices, GL_DYNAMIC_DRAW);
+
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0);
+    glEnableVertexAttribArray(0);
+
+    glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float)));
+    glEnableVertexAttribArray(1);
+
+    return VAO;
+}
+
+unsigned int CreateQuadVAO()
+{
+    unsigned int VAO, VBO, EBO;
+    glGenVertexArrays(1, &VAO);
+    glBindVertexArray(VAO);
+
+    glGenBuffers(1, &VBO);
+    glBindBuffer(GL_ARRAY_BUFFER, VBO);   
+    glBufferData(GL_ARRAY_BUFFER, sizeof(MeshConstants::vertices), MeshConstants::vertices, GL_DYNAMIC_DRAW);
+
+    glGenBuffers(1, &EBO);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(MeshConstants::indices), MeshConstants::indices, GL_DYNAMIC_DRAW);
 
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
@@ -52,6 +75,7 @@ Renderer::Renderer(std::shared_ptr<Window> _window)
     SetClearColor(0.1f, 0.1f, 0.1f, 0.1f);
 
     cubeVAO = CreateCubeVAO();
+    quadVAO = CreateQuadVAO();
     CreateLineBuffers();
 
     //Init camera stuff
@@ -333,4 +357,33 @@ void Renderer::DrawMesh(const Mesh& mesh, const glm::vec3& position)
     glDrawElements(GL_TRIANGLES, mesh.vertices.size(), GL_UNSIGNED_INT, 0);
 
     glDisable(GL_CULL_FACE);
+}
+
+void Renderer::DrawImage()
+{
+    glUseProgram(assetManager->GetShader("sprite")->ID);
+    glEnable(GL_POLYGON_OFFSET_FILL);
+    glPolygonOffset(1.0f, 1.0f);
+
+    //Base uniforms, different shaders will likely have different uniforms
+    glm::mat4 model = glm::mat4(1.0f);
+    
+    glm::mat4 projection = glm::ortho(0.0f, (float)window->GetWidth(), (float)window->GetHeight(), 0.0f);
+
+    //These correspond to the grid
+    model = glm::translate(model, glm::vec3(glm::round((float)window->GetWidth() / 2), glm::round((float)window->GetHeight() / 2), 0));
+    model = glm::scale(model, glm::vec3(12.0f, 12.0f, 1));
+
+    assetManager->GetShader("sprite")->setMat4("model", model);
+    assetManager->GetShader("sprite")->setMat4("projection", projection);
+    assetManager->GetShader("sprite")->setInt("tex", 0);
+
+    unsigned int texID = assetManager->GetTexture("crosshair");
+    glBindVertexArray(quadVAO);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, texID);
+    glPolygonMode(GL_FRONT, GL_FILL);
+    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+
+    glDisable(GL_POLYGON_OFFSET_FILL);
 }

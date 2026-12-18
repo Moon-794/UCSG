@@ -55,13 +55,15 @@ set(IMGUI_SRCS
 
 #Make this conditional based on build type
 list(APPEND APP_SRCS src/Engine/Debugger/debugger.cpp)
+list(APPEND CMAKE_PREFIX_PATH "C:/msys64/mingw64")
 
 add_executable(UCSG ${APP_SRCS} ${IMGUI_SRCS})
 
 #Packages + linking
 find_package(glfw3 REQUIRED)
+find_package(Freetype REQUIRED)
 find_package(json-c CONFIG REQUIRED)
-target_link_libraries(UCSG PRIVATE json-c::json-c glfw)
+target_link_libraries(UCSG PRIVATE json-c::json-c glfw Freetype::Freetype)
 target_include_directories(UCSG PRIVATE include/ include/Third_Party/imgui/)
 
 #Copy game resources
